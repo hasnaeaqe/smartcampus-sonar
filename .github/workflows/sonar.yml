@@ -30,4 +30,5 @@ jobs:
         working-directory: ./backend
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.token=%SONAR_TOKEN% -Dsonar.host.url=http://localhost:9000 -Dsonar.projectKey=smartcampus
+          SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+        run: mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar "-Dsonar.token=%SONAR_TOKEN%" "-Dsonar.host.url=%SONAR_HOST_URL%" "-Dsonar.projectKey=smartcampus"
