@@ -28,12 +28,11 @@ jobs:
 
       - name: Analyse SonarQube
         working-directory: ./backend
-        shell: bash
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         run: >
           mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
-          -Dsonar.token=$SONAR_TOKEN
-          -Dsonar.host.url=$SONAR_HOST_URL
+          -Dsonar.token=%SONAR_TOKEN%
+          -Dsonar.host.url=%SONAR_HOST_URL%
           -Dsonar.projectKey=smartcampus
