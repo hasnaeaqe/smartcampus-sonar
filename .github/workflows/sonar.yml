@@ -31,4 +31,4 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
-        run: mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar "-Dsonar.token=%SONAR_TOKEN%" "-Dsonar.host.url=%SONAR_HOST_URL%" "-Dsonar.projectKey=smartcampus"
+        run: mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar "-Dsonar.token=%SONAR_TOKEN%" "-Dsonar.host.url=%SONAR_HOST_URL%" "-Dsonar.projectKey=smartCampus" "-Dsonar.projectName=smartCampus"
